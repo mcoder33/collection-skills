@@ -1,104 +1,105 @@
 # Collection Skills
 
-**Русский** · [English](README.en.md)
+**English** · [Русский](README.ru.md)
 
-Личная медиатека в Notion для того, что хочется **посмотреть, пройти и прочитать**. Четыре навыка помогают вести коллекции из чата. Ваша заметка после фильма, игры или книги может стать отправной точкой для следующей рекомендации.
+Keep track of what you want to **watch, play, and read** in Notion. Four skills let you manage your collections from a chat. A note about what you loved in one book, game, or film can help you find the next one.
 
-![Киноплёнка, портативная консоль и раскрытая книга на одной полке](docs/images/collection-skills-cover.webp)
+## Give this to your agent
 
-[Скачать последний выпуск](https://github.com/mcoder33/collection-skills/releases/latest) · [Установка](#установка-в-codex) · [Первый запуск](#первый-запуск) · [Все четыре навыка](#четыре-навыка)
-
-## Как это выглядит
-
-> Подбери три короткие книги на выходные. Мне нравится, когда одну историю по-разному рассказывают несколько героев.
-
-Помощник предлагает варианты и объясняет, чем каждый может зацепить. Вы отвечаете **«Добавь вторую»**. В Notion появляется карточка книги с кратким описанием и обложкой, если она доступна. Навык проверяет весь каталог на дубли.
-
-| В Notion | Что можно сделать |
-| --- | --- |
-| **На разбор** | Просмотреть крупные обложки и описания, выбрать приоритет от 1 до 10. Как только номер назначен, карточка исчезает из разбора и остаётся в очереди. Фраза «Добавь вторую с приоритетом 3» сразу задаст книге этот номер. |
-| **В процессе** | Увидеть на одной странице сериал, который смотрите, игру, которую проходите, и книгу, которую читаете. |
-| **Мои впечатления** | Нажать «Прочитал», выбрать одну оценку, записать, что понравилось и что утомило. «Сохранить» вернёт в «Что почитать». У фильмов и игр такой же путь. |
-
-## Установка в Codex
-
-1. Подключите Notion к Codex и выберите пространство для коллекций. Для добавления карточек и настройки каталогов нужен доступ на запись. Действия кнопок настраиваются через коннектор или редактор в приложении Notion. [Подключение Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)
-2. Скачайте и распакуйте [архив последнего выпуска](https://github.com/mcoder33/collection-skills/releases/latest). Откройте терминал в папке, где рядом лежат `README.md` и `skills/`. Команда скопирует четыре навыка со справочниками и пропустит уже установленные.
-
-   ```sh
-   skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
-   mkdir -p "$skills_dir"
-   for src in skills/notion-collection-*; do
-     dest="$skills_dir/${src##*/}"
-     if [ -e "$dest" ] || [ -L "$dest" ]; then
-       printf 'Уже установлен: %s\n' "$dest"
-     else
-       cp -R "$src" "$dest"
-     fi
-   done
-   ```
-
-3. Откройте новый чат Codex и отправьте команду первого запуска.
-
-## Первый запуск
+Paste this message into your Codex, Claude Code, or Antigravity chat.
 
 ```text
-$notion-collection-setup Создай в моём Notion коллекции фильмов и сериалов, игр для Switch и книг.
+Install Collection Skills from https://github.com/mcoder33/collection-skills for this client and set up my private Notion collections. Follow the repository’s INSTALL.md and run the steps for me.
 ```
 
-Появится страница **«Мои коллекции»**. В каждом каталоге есть очередь, начатые и завершённые карточки и таблица «Всё». Если произведение уже выбрано, пришлите его название или ссылку. Если хочется найти что-то новое, начните с подбора.
+Your agent installs the four skills and checks your Notion connection. If sign-in is needed, you choose the workspace and grant access in Notion. [Open the agent instructions](INSTALL.md)
 
-## Четыре навыка
+![A film reel, a handheld console, and an open book sharing a shelf](docs/images/collection-skills-cover.webp)
 
-| Когда пригодится | Пример запроса |
+[Download the latest release](https://github.com/mcoder33/collection-skills/releases/latest) · [Install in Codex](#install-in-codex) · [Get started](#get-started) · [All four skills](#all-four-skills)
+
+## How it works
+
+> Pick three short books for the weekend. I like it when different characters tell their own versions of the same story.
+
+The assistant suggests three books and explains what might appeal to you in each. Reply **“Add the second one.”** It checks the whole catalog for a duplicate, then adds a Notion card with a short description and a cover if one is available.
+
+| In Notion | What you can do |
 | --- | --- |
-| [Настроить коллекции](skills/notion-collection-setup/SKILL.md) | `$notion-collection-setup` Дострой раздел книг в моих коллекциях. |
-| [Добавить выбранное](skills/notion-collection-add/SKILL.md) | `$notion-collection-add` Добавь роман по приложенной ссылке издателя. |
-| [Разобраться во вкусе](skills/notion-collection-taste/SKILL.md) | `$notion-collection-taste` Помоги понять, что мне нравится в играх. |
-| [Получить подборку](skills/notion-collection-pick/SKILL.md) | `$notion-collection-pick` Найди три фильма на выходные по моим отзывам. |
+| **Inbox** | Browse large covers, read descriptions, and assign a priority from 1 to 10. The card then leaves the inbox and stays in your queue. You can also say “Add the second one with priority 3” to set it straight away. |
+| **In progress** | See the show you’re watching, the game you’re playing, and the book you’re reading on one page. |
+| **My reviews** | When you finish a book, select **Finished reading**, choose a single rating, and jot down what you liked or found tedious. **Save** returns you to the reading queue. Films and games follow the same pattern. |
 
-### Когда отзывов ещё мало
+<a name="установка-в-codex"></a>
 
-Для начала хватит одного знакомого произведения. Расскажите, какой момент запомнился, что хотелось повторить или из-за чего вы бросили. Можно назвать несколько примеров, попросить подсказку или сразу перейти к вариантам.
+## Install in Codex
 
-Чтобы помощник учитывал реакции из разговоров и в следующих чатах, попросите **«Включи память подбора в моих коллекциях»**. На личной странице «Мои предпочтения» можно посмотреть и поправить выводы. Фраза «добавь» сохраняет интерес к произведению; свою оценку вы ставите после знакомства. [Как работает память](skills/notion-collection-taste/references/collection-memory.md)
+1. Unpack the [latest release](https://github.com/mcoder33/collection-skills/releases/latest) and open a terminal in the extracted folder.
+2. Run the installer for Codex (Python 3, no extra packages). It installs all four skills and preserves existing local edits.
 
-<details>
-<summary><strong>Claude Code и Antigravity</strong></summary>
+   ```sh
+   python3 scripts/install.py codex
+   ```
 
-Для личных навыков Claude Code в команде установки замените первую строку на `skills_dir="$HOME/.claude/skills"`.
+3. Connect your Notion workspace, then send the setup request below. The agent guide covers installation checks, sign-in, and resuming setup. [Agent installation guide](INSTALL.md) · [Notion MCP](https://developers.notion.com/guides/mcp/get-started-with-mcp)
 
-Для Antigravity скопируйте папки `.antigravity-plugin/` и `skills/` в `~/.gemini/config/plugins/collection-skills/`. Затем проверьте плагин командой ниже.
+<a name="первый-запуск"></a>
 
-```sh
-agy plugin validate --strict ~/.gemini/config/plugins/collection-skills
+## Get started
+
+The skills are written in Russian. You can use them in English and choose English labels for your workspace.
+
+```text
+$notion-collection-setup Set up my Notion collections for films and TV, Nintendo Switch games, and books. Use English names for the pages, views, and buttons.
 ```
 
-В каждом клиенте достаточно одного экземпляра каждого навыка.
+Open **My Collections** in Notion. Each catalog has a queue, views for items in progress and finished items, and an **All** table. If you already have a title in mind, send its name or a link. If you’re looking for something new, ask for a shortlist.
+
+<a name="четыре-навыка"></a>
+
+## All four skills
+
+| When to use it | Example request |
+| --- | --- |
+| [Set up collections](skills/notion-collection-setup/SKILL.md) | `$notion-collection-setup` Add a books section to my existing collections. |
+| [Add a title](skills/notion-collection-add/SKILL.md) | `$notion-collection-add` Add the novel from this publisher’s link to my reading queue. |
+| [Explore your taste](skills/notion-collection-taste/SKILL.md) | `$notion-collection-taste` Help me figure out what I enjoy in games. |
+| [Get recommendations](skills/notion-collection-pick/SKILL.md) | `$notion-collection-pick` Use my reviews to suggest three films for the weekend. |
+
+### Starting with an empty collection
+
+One familiar title is enough. Mention a moment that stayed with you, something you’d like to experience again, or why you stopped halfway through. You can also name several favorites, ask for a prompt, or go straight to recommendations.
+
+If you want future chats to take your reactions into account, say **“Remember my preferences as we discuss my collections.”** You can read and correct what the assistant has learned on your private **My Preferences** page. Adding a title records your interest. You can rate it after you’ve watched, played, or read it. [How preference memory works (in Russian)](skills/notion-collection-taste/references/collection-memory.md)
+
+<details>
+<summary><strong>Claude Code and Antigravity</strong></summary>
+
+For Claude Code run `python3 scripts/install.py claude`; for Antigravity run `python3 scripts/install.py antigravity`. Use the same extracted release. [Client paths and verification](INSTALL.md#1-install-the-four-skills)
 
 </details>
 
 <details>
-<summary><strong>Обновление и переход из agent-skills</strong></summary>
+<summary><strong>Updates and migration from agent-skills</strong></summary>
 
-Первый самостоятельный выпуск `v0.14.0` содержит те же четыре навыка, что и [agent-skills v0.14.0](https://github.com/mcoder33/agent-skills/releases/tag/v0.14.0). Если они уже установлены, достаточно брать следующие выпуски здесь. Команды и созданные страницы Notion сохраняются.
+The first standalone release, `v0.14.0`, contains the same four skills as [agent-skills v0.14.0](https://github.com/mcoder33/agent-skills/releases/tag/v0.14.0). If you already installed that version, get future updates here. Your existing commands and Notion pages still work.
 
-Перед обновлением сделайте копию установленных каталогов и сохраните свои правки. Замените четыре каталога целиком из одного выпуска, включая `references/` и `agents/`, затем откройте новый чат. Для отката восстановите сохранённые каталоги.
+Before updating, back up your installed folders and any local edits. Replace all four folders from a single release, including `references/` and `agents/`, then open a new chat. Restore your backups to roll back.
 
 </details>
 
 <details>
-<summary><strong>Проверка пакета</strong></summary>
+<summary><strong>Check the package</strong></summary>
 
-Проверки запускаются из корня репозитория в окружении Python 3.12.
+From the repository root, run these commands in a Python 3.12 environment.
 
 ```sh
 python -m pip install -r tests/requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-[Сценарии проверки](tests/scenarios/notion-collections.md) · [Схема каталогов, представлений и кнопок](skills/notion-collection-setup/references/collections.md)
+[Behavioral test cases (in Russian)](tests/scenarios/notion-collections.md) · [Catalogs, views, and buttons (in Russian)](skills/notion-collection-setup/references/collections.md)
 
-Отдельная лицензия для набора пока не выбрана.
+This project does not currently specify a license.
 
 </details>

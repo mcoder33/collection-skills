@@ -13,6 +13,16 @@ NAMES = {"notion-collection-" + role for role in ("add", "pick", "setup", "taste
 
 
 class DistributionTest(unittest.TestCase):
+    def test_agent_guide_is_reachable_in_both_languages(self):
+        parser = MarkdownIt()
+        for page, alternate in (("README.md", "README.ru.md"), ("README.ru.md", "README.md")):
+            with self.subTest(page=page):
+                document = (ROOT / page).read_text(encoding="utf-8")
+                links = {token.attrGet("href") for block in parser.parse(document)
+                         for token in block.children or [] if token.type == "link_open"}
+                self.assertIn(alternate, links)
+                self.assertIn("INSTALL.md", links)
+
     def test_skill_discovery(self):
         self.assertEqual({p.name for p in SKILLS.iterdir()}, NAMES)
         for name in sorted(NAMES):
@@ -29,7 +39,7 @@ class DistributionTest(unittest.TestCase):
 
     def test_packaged_markdown_links(self):
         parser = MarkdownIt()
-        pages = [ROOT / "README.md", ROOT / "README.en.md",
+        pages = [ROOT / "README.md", ROOT / "README.ru.md", ROOT / "README.en.md", ROOT / "INSTALL.md",
                  *SKILLS.rglob("*.md"), *(ROOT / "tests/scenarios").rglob("*.md")]
         for page in pages:
             for block in parser.parse(page.read_text(encoding="utf-8")):

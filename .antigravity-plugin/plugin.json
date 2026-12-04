@@ -1,0 +1,9 @@
+{
+  "name": "collection-skills",
+  "version": "0.14.0",
+  "description": "Личные медиаколлекции в Notion, отзывы и подбор по вкусу.",
+  "author": {"name": "mcoder33"},
+  "homepage": "https://github.com/mcoder33/collection-skills",
+  "repository": "https://github.com/mcoder33/collection-skills",
+  "skills": "./skills/"
+}

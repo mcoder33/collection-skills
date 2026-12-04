@@ -29,7 +29,8 @@ class DistributionTest(unittest.TestCase):
 
     def test_packaged_markdown_links(self):
         parser = MarkdownIt()
-        pages = [ROOT / "README.md", *SKILLS.rglob("*.md"), *(ROOT / "tests/scenarios").rglob("*.md")]
+        pages = [ROOT / "README.md", ROOT / "README.en.md",
+                 *SKILLS.rglob("*.md"), *(ROOT / "tests/scenarios").rglob("*.md")]
         for page in pages:
             for block in parser.parse(page.read_text(encoding="utf-8")):
                 for token in block.children or []:
